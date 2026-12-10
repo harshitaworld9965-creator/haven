@@ -25,8 +25,23 @@ body {
 /* Greeting + the "My apps" pill */
 .head { grid-area: head; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 2; }
 .date { font-size: 13px; color: #8a7a72; font-weight: 500; }
-.hello { font-weight: 800; font-size: clamp(30px, min(3.6vw, 6.2dvh), 56px); line-height: 1.08; letter-spacing: -0.03em; margin-top: 8px; }
-.name-mark { background: #fcc9b8; border-radius: 14px; padding: 0 0.18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hello { font-weight: 800; font-size: clamp(20px, min(1.9vw, 3.6dvh), 30px); line-height: 1.2; letter-spacing: -0.02em; margin-top: 6px; }
+
+/* Live clock */
+.clock {
+  display: flex; align-items: flex-start; justify-content: center; margin-top: 4px;
+  font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums;
+  font-size: clamp(48px, min(5.6vw, 11dvh), 96px); color: #2b2220;
+}
+.clock-hm { display: inline-flex; }
+.colon { margin: 0 0.02em; transform: translateY(-0.06em); color: #e0866a; animation: blink 2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0.35; } }
+.clock-sec { display: inline-flex; flex-direction: column; align-items: flex-start; margin-left: 0.12em; font-size: 0.42em; color: #e0866a; padding-top: 0.12em; }
+.clock-sec > span:first-child { display: inline-flex; }
+.ampm { font-size: 0.5em; letter-spacing: 0.04em; color: #8a7a72; margin-top: 0.35em; font-weight: 700; }
+.digit { display: inline-block; animation: roll 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+@keyframes roll { from { transform: translateY(45%); opacity: 0; filter: blur(2px); } }
+.name-mark { background: #fcc9b8; border-radius: 10px; padding: 0 0.18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .sub { font-size: clamp(13px, 1vw, 15px); color: #8a7a72; margin-top: 10px; }
 .hub {
   margin-top: clamp(14px, 3vh, 30px); background: #fff; border-radius: 999px; padding: 9px 18px;

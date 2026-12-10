@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { APPS } from './apps'
+import Clock, { useNow } from './Clock'
 
-function greeting(d = new Date()) {
+function greeting(d) {
   const h = d.getHours()
   if (h >= 5 && h < 12) return 'Good morning'
   if (h >= 12 && h < 17) return 'Good afternoon'
@@ -15,7 +16,8 @@ export default function App() {
   const homeRef = useRef(null)
   const hubRef = useRef(null)
   const cardRefs = useRef([])
-  const date = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })
+  const now = useNow()
+  const date = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })
 
   // Draw a soft curved line from "My apps" to each card. Re-drawn when the screen size changes.
   useLayoutEffect(() => {
@@ -71,11 +73,10 @@ export default function App() {
 
       <header className="head">
         <p className="date">{date}</p>
+        <Clock now={now} />
         <h1 className="hello">
-          {greeting()},<br />
-          <span className="name-mark">Harshita.</span>
+          {greeting(now)}, <span className="name-mark">Harshita.</span>
         </h1>
-        <p className="sub">Everything you need, one tap away.</p>
         <p className="hub" ref={hubRef}>
           <span aria-hidden="true">+</span> My apps
         </p>
