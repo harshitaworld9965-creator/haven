@@ -2,9 +2,9 @@
 // Add an app = add one block. Remove an app = delete its block.
 // Redesigning an app never needs a change here (unless its link changes).
 //
-// url:   the app's live link (from Vercel)
-// image: a wide photo in /public/scenes/
-// accent: a soft colour used for small details
+// url:       the app's live link (from Vercel)
+// character: a see-through PNG in /public/characters/
+// tint:      the soft colour behind the character
 
 export const APPS = [
   {
@@ -12,39 +12,39 @@ export const APPS = [
     name: 'Lumi & Mimi',
     blurb: 'Gentle self-care, mood and sleep',
     url: 'https://lumi-mimi.vercel.app/',
-    image: '/scenes/lumi-mimi.webp',
-    accent: '#f3c98b',
+    character: '/characters/lumi-mimi.png',
+    tint: '#fde9d4',
   },
   {
     id: 'nest',
     name: 'Nest',
     blurb: 'Spending, wishlist and brave things',
     url: 'https://nest-five-mu.vercel.app/',
-    image: '/scenes/nest.webp',
-    accent: '#e8b37a',
+    character: '/characters/nest.png',
+    tint: '#ece6fb',
   },
   {
     id: 'ember',
     name: 'Ember',
     blurb: 'Food, weight, steps and gym',
     url: 'https://ember-pi-five.vercel.app/',
-    image: '/scenes/ember.webp',
-    accent: '#f2a66b',
+    character: '/characters/ember.png',
+    tint: '#fde3d6',
   },
   {
     id: 'orbit',
     name: 'Orbit',
     blurb: 'What to learn and build next',
     url: 'https://orbit-jade-two.vercel.app/',
-    image: '/scenes/orbit.webp',
-    accent: '#9fb3ff',
+    character: '/characters/orbit.png',
+    tint: '#eef6d8',
   },
   {
     id: 'pebble',
     name: 'Pebble',
     blurb: 'Your job hunt, one step at a time',
     url: 'https://pebble-sage.vercel.app/',
-    image: '/scenes/pebble.webp',
-    accent: '#e9c3a8',
+    character: '/characters/pebble.png',
+    tint: '#efe6f8',
   },
 ]

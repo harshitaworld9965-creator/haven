@@ -1,6 +1,6 @@
-# Haven 🎬
+# Haven 🌙
 
-One cinematic home screen for all your apps. Drag or swipe the cards, flick to spin, and tap the one in the centre to open it.
+One calm home screen for all your apps: a card for each app with its character, joined to the middle by soft lines. Tap a card to open the app.
 
 ## Run it
 
@@ -11,29 +11,17 @@ npm run dev
 
 No Supabase and no `.env` needed. It's just a doorway to your other apps.
 
-## Add your app links
+## Your app links
 
-Open `src/apps.js` and paste each app's Vercel link into its `url: ''`, for example:
-
-```js
-url: 'https://nest-harshita.vercel.app',
-```
-
-Until a link is added, tapping that app shows a small reminder instead of opening.
+They're already in `src/apps.js`. If an app's link changes, paste the new one into its `url`.
 
 ## Add, remove or change an app
 
 Everything lives in `src/apps.js`:
 
-- **Add an app:** copy one block, change the name, blurb, link and image. Put its photo (wide, like the others) in `public/scenes/`.
+- **Add an app:** copy one block in `src/apps.js`, change the name, blurb, link, tint colour and character. Put its character (a see-through PNG) in `public/characters/`.
 - **Remove an app:** delete its block.
 - **Redesign an app:** nothing to change here. Haven only opens the link.
-
-## Controls
-
-- Drag or swipe left and right (a quick flick travels further)
-- Arrow keys or the mouse wheel / trackpad
-- Tap a side card to bring it to the centre, tap the centre card (or "Open") to open it
 
 ## Deploy
 
