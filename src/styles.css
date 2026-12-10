@@ -9,18 +9,18 @@ body {
 /* Page: three columns, two rows. The greeting sits in the top middle. */
 .home {
   position: relative; height: 100dvh;
-  display: grid; gap: clamp(14px, 2.2vw, 32px) clamp(16px, 4vw, 72px);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: grid; gap: clamp(14px, 2.2vw, 30px) clamp(14px, 2.4vw, 40px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas:
-    'c0 head c2'
-    'c1 c4 c3';
+    'c0 head head c2'
+    'c1 c4 c5 c3';
   padding: clamp(18px, 3.5vh, 40px) clamp(18px, 5vw, 96px);
   background: radial-gradient(55% 55% at 50% 55%, #fbd9c9 0%, rgba(251, 217, 201, 0.35) 45%, transparent 75%), #fbf3ee;
   overflow: hidden;
 }
 .card-0 { grid-area: c0; } .card-1 { grid-area: c1; } .card-2 { grid-area: c2; }
-.card-3 { grid-area: c3; } .card-4 { grid-area: c4; }
+.card-3 { grid-area: c3; } .card-4 { grid-area: c4; } .card-5 { grid-area: c5; }
 
 /* Greeting + the "My apps" pill */
 .head { grid-area: head; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 2; }
@@ -61,7 +61,7 @@ body {
   filter: drop-shadow(0 10px 16px rgba(120, 80, 60, 0.18));
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.pic-pebble img { width: 62%; height: 62%; }
+.pic-pebble img { width: 80%; height: 80%; }
 .text { display: flex; flex-direction: column; gap: 3px; padding: 12px 40px 6px 8px; }
 .title { font-weight: 800; font-size: clamp(16px, 1.3vw, 20px); letter-spacing: -0.01em; }
 .blurb { font-size: 13px; color: #8a7a72; line-height: 1.4; }
@@ -81,7 +81,7 @@ body {
   .home {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto repeat(3, minmax(0, 1fr));
-    grid-template-areas: 'head head' 'c0 c2' 'c1 c3' 'c4 c4';
+    grid-template-areas: 'head head' 'c0 c2' 'c1 c3' 'c4 c5';
   }
   .head { padding: 2vh 0 1vh; }
   .hub, .lines { display: none; }

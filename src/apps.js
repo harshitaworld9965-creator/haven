@@ -47,4 +47,12 @@ export const APPS = [
     character: '/characters/pebble.png',
     tint: '#efe6f8',
   },
+  {
+    id: 'acorn',
+    name: 'Acorn',
+    blurb: 'Gentle to-dos, reminders and thoughts',
+    url: 'https://acorn-puce-iota.vercel.app/',
+    character: '/characters/acorn.png',
+    tint: '#f5e6d8',
+  },
 ]
