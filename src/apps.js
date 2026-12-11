@@ -5,6 +5,7 @@
 // url:       the app's live link (from Vercel)
 // character: a see-through PNG in /public/characters/
 // tint:      the soft colour behind the character
+// hidden:    true hides the app from Haven for now (delete the line to bring it back)
 
 export const APPS = [
   {
@@ -36,6 +37,7 @@ export const APPS = [
     name: 'Orbit',
     blurb: 'What to learn and build next',
     url: 'https://orbit-jade-two.vercel.app/',
+    hidden: true,
     character: '/characters/orbit.png',
     tint: '#eef6d8',
   },
@@ -54,5 +56,13 @@ export const APPS = [
     url: 'https://acorn-puce-iota.vercel.app/',
     character: '/characters/acorn.png',
     tint: '#f5e6d8',
+  },
+  {
+    id: 'maple',
+    name: 'Maple',
+    blurb: 'Your cosy data analytics learning companion',
+    url: 'https://maple-fawn.vercel.app/',
+    character: '/characters/maple.png',
+    tint: '#fbe3e1',
   },
 ]

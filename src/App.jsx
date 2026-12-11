@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { APPS } from './apps'
+import { APPS as ALL_APPS } from './apps'
+
+const APPS = ALL_APPS.filter((app) => !app.hidden)
 import Clock, { useNow } from './Clock'
 
 function greeting(d) {
@@ -66,7 +68,7 @@ export default function App() {
   }
 
   return (
-    <main ref={homeRef} className={`home ${leaving ? 'is-leaving' : ''}`}>
+    <main ref={homeRef} className={`home ${leaving ? 'is-leaving' : ''}`} data-count={APPS.length}>
       <svg className="lines" aria-hidden="true">
         {paths.map((d, i) => d && <path key={i} d={d} pathLength="1" style={{ '--i': i }} />)}
       </svg>

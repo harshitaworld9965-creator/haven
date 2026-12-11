@@ -10,17 +10,24 @@ body {
 .home {
   position: relative; height: 100dvh;
   display: grid; gap: clamp(14px, 2.2vw, 30px) clamp(14px, 2.4vw, 40px);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas:
-    'c0 head head c2'
-    'c1 c4 c5 c3';
+    'c0 head head head c2'
+    'c1 c4 c5 c6 c3';
   padding: clamp(18px, 3.5vh, 40px) clamp(18px, 5vw, 96px);
   background: radial-gradient(55% 55% at 50% 55%, #fbd9c9 0%, rgba(251, 217, 201, 0.35) 45%, transparent 75%), #fbf3ee;
   overflow: hidden;
 }
+/* With 6 apps: four columns instead of five */
+.home[data-count='6'] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas:
+    'c0 head head c2'
+    'c1 c4 c5 c3';
+}
 .card-0 { grid-area: c0; } .card-1 { grid-area: c1; } .card-2 { grid-area: c2; }
-.card-3 { grid-area: c3; } .card-4 { grid-area: c4; } .card-5 { grid-area: c5; }
+.card-3 { grid-area: c3; } .card-4 { grid-area: c4; } .card-5 { grid-area: c5; } .card-6 { grid-area: c6; }
 
 /* Greeting + the "My apps" pill */
 .head { grid-area: head; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 2; }
@@ -95,12 +102,14 @@ body {
 @media (max-aspect-ratio: 4/5) and (min-width: 600px) {
   .home {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto repeat(3, minmax(0, 1fr));
-    grid-template-areas: 'head head' 'c0 c2' 'c1 c3' 'c4 c5';
+    grid-template-rows: auto repeat(4, minmax(0, 1fr));
+    grid-template-areas: 'head head' 'c0 c2' 'c1 c3' 'c4 c5' 'c6 c6';
   }
+  .home[data-count='6'] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(3, minmax(0, 1fr)); grid-template-areas: 'head head' 'c0 c2' 'c1 c3' 'c4 c5'; }
   .head { padding: 2vh 0 1vh; }
   .hub, .lines { display: none; }
   .pic-pebble img { width: 100%; height: 100%; }
+  .card-6 .pic { padding: 14px; }
 }
 
 /* Phones: a simple list, no lines */
